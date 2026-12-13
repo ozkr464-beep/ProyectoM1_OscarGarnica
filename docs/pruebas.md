@@ -493,17 +493,43 @@ https://drive.google.com/file/d/13Kwk9VqJ2S63r2PAJUN4OvrjL1nN8jaE/view
 ### Pendientes
 
 Auditorías instrumentales de accesibilidad y contraste.
+
 # 13. Conclusión
 
-Durante el desarrollo de Colorfly Studio se implementaron y probaron las funcionalidades obligatorias del Proyecto Integrador M1 y las principales mejoras adicionales contempladas en la rúbrica.
+El Proyecto Integrador M1 — Colorfly Studio se
+desarrolló utilizando HTML5, CSS3 y JavaScript Vanilla.
 
-Las pruebas funcionales reportadas muestran resultados satisfactorios para la generación de paletas, alternancia HEX/HSL, renderizado dinámico, accesibilidad básica, copia al portapapeles, bloqueo de colores y persistencia.
+Se implementaron las funcionalidades obligatorias:
+generación de paletas de 6, 8 y 9 colores,
+alternancia HEX/HSL y renderizado dinámico.
 
-También se identificó y corrigió un problema visual relacionado con el efecto hover de las tarjetas.
+También se incorporaron funcionalidades adicionales:
+copia de colores HEX, bloqueo individual,
+persistencia con localStorage y animaciones CSS.
 
-La aplicación se encuentra preparada para iniciar la fase de regresión final, documentación y despliegue público.
+El proyecto fue publicado correctamente en
+GitHub Pages el 13/12/2026.
 
-**Estado general:** Desarrollo funcional completado según las pruebas reportadas. Certificación final y entrega pendientes.
+La regresión funcional en producción obtuvo
+7/7 pruebas satisfactorias reportadas por el
+desarrollador.
+
+La documentación, el código fuente y las
+evidencias visuales están disponibles en
+GitHub y Google Drive.
+
+Permanecen pendientes las auditorías
+instrumentales de accesibilidad y contraste.
+
+**Estado general:** Desarrollo completo,
+deployment publicado y pruebas funcionales
+de producción aprobadas según el registro manual.
+
+**Autor:** Oscar Garnica
+**Proyecto:** Colorfly Studio
+**Bootcamp:** Soy Henry — Full Stack Developer
+**Módulo:** 1 — Proyecto Integrador
+
 
 ---
 
