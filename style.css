@@ -404,3 +404,58 @@ select:focus-visible {
         transition: none;
     }
 }
+
+/* ==========================================
+   P5.4 - ANIMACIONES SUTILES
+   COLORFLY STUDIO
+   ========================================== */
+
+/* Aparición inicial de las tarjetas */
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Configuración general de las tarjetas */
+.color-card {
+    animation: aparecerTarjeta 0.35s ease-out backwards;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Animación al pasar el mouse */
+@media (hover: hover) {
+
+    .color-card:hover {
+        transform: translateY(-6px);
+
+        border-color: var(--acento);
+
+        box-shadow:
+            0 12px 30px rgba(0, 0, 0, 0.35),
+            0 0 15px rgba(34, 211, 238, 0.18);
+    }
+}
+
+/* Accesibilidad: desactivar movimientos */
+@media (prefers-reduced-motion: reduce) {
+
+    .color-card {
+        animation: none;
+        transition: none;
+    }
+
+    .color-card:hover {
+        transform: none;
+    }
+}
