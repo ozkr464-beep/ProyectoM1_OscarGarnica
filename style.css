@@ -1,0 +1,314 @@
+
+/* ==========================================
+   COLORFLY STUDIO
+   Proyecto Integrador M1 - Soy Henry
+   Autor: Oscar Garnica
+   ========================================== */
+
+/* 1. VARIABLES DE DISEÑO */
+
+:root {
+    --fondo: #0b1020;
+    --panel: #171f35;
+    --borde: #34415d;
+
+    --texto: #f8fafc;
+    --texto-secundario: #b8c5db;
+
+    --acento: #22d3ee;
+    --violeta: #7c3aed;
+
+    --radio: 16px;
+}
+
+/* 2. ESTILOS GENERALES */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #1c3159,
+            transparent 55%
+        ),
+        var(--fondo);
+
+    color: var(--texto);
+
+    line-height: 1.6;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+}
+
+/* 3. ENCABEZADO */
+
+.site-header {
+    padding: 22px 0;
+
+    border-bottom: 1px solid var(--borde);
+
+    background: rgba(11, 16, 32, 0.6);
+}
+
+.brand {
+    margin: 0;
+
+    font-size: 24px;
+    font-weight: 800;
+
+    color: var(--acento);
+}
+
+.site-header p:last-child {
+    margin: 4px 0 0;
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+/* 4. PRESENTACIÓN */
+
+.intro {
+    text-align: center;
+    padding: 65px 0 35px;
+}
+
+.intro h1 {
+    margin: 0 0 16px;
+
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+}
+
+.intro p {
+    max-width: 600px;
+    margin: 0 auto;
+
+    color: var(--texto-secundario);
+    font-size: 16px;
+}
+
+/* 5. PANEL DE CONTROLES */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: end;
+    gap: 20px;
+
+    padding: 28px;
+
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+
+.controls h2 {
+    width: 100%;
+    margin: 0 0 5px;
+
+    font-size: 19px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    flex: 1 1 190px;
+}
+
+.control-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.control-group select {
+    width: 100%;
+    padding: 13px 15px;
+
+    color: var(--texto);
+    background: #0d162a;
+
+    border: 1px solid #54627b;
+    border-radius: 10px;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* 6. BOTÓN PRINCIPAL */
+
+#generateBtn {
+    min-height: 48px;
+    padding: 13px 28px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--violeta);
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+#generateBtn:hover {
+    background: #5b21b6;
+    transform: translateY(-2px);
+}
+
+#generateBtn:active {
+    transform: scale(0.98);
+}
+
+/* 7. ACCESIBILIDAD DEL TECLADO */
+
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 4px;
+}
+
+/* 8. SECCIÓN DE COLORES */
+
+.palette-section {
+    padding: 45px 0 25px;
+}
+
+.palette-section h2 {
+    font-size: 24px;
+    margin: 0 0 25px;
+}
+
+.palette-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(165px, 1fr));
+
+    gap: 18px;
+}
+
+/* 9. TARJETAS QUE CREAREMOS CON JAVASCRIPT */
+
+.color-card {
+    overflow: hidden;
+
+    background: var(--panel);
+
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+}
+
+.color-swatch {
+    min-height: 190px;
+
+    /* El color lo asignará JavaScript */
+    background-color: #334155;
+}
+
+.color-code {
+    padding: 16px 10px;
+
+    text-align: center;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+}
+
+/* 10. MENSAJES DE FEEDBACK */
+
+.feedback {
+    min-height: 28px;
+
+    margin: 10px 0 45px;
+
+    text-align: center;
+    color: var(--acento);
+
+    font-weight: 600;
+}
+
+/* 11. PIE DE PÁGINA */
+
+.site-footer {
+    padding: 25px 16px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--borde);
+
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+/* 12. DISEÑO RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .intro {
+        padding: 42px 0 28px;
+    }
+
+    .controls {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .control-group {
+        flex-basis: 100%;
+    }
+
+    #generateBtn {
+        width: 100%;
+    }
+
+    .palette-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .color-swatch {
+        min-height: 140px;
+    }
+
+    .color-code {
+        font-size: 12px;
+    }
+}
+
+/* 13. ACCESIBILIDAD: MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #generateBtn {
+        transition: none;
+    }
+
+}

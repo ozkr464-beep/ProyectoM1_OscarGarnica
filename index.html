@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Colorfly Studio | Generador de Paletas</title>
+    <meta
+        name="description"
+        content="Generador interactivo de paletas de colores en HEX y HSL."
+    >
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Encabezado principal -->
+    <header class="site-header">
+        <div class="container">
+            <p class="brand">Colorfly Studio</p>
+            <p>Generador de paletas interactivas</p>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container">
+
+        <section class="intro" aria-labelledby="titulo">
+            <h1 id="titulo">Crea tu próxima paleta de colores</h1>
+
+            <p>
+                Explora combinaciones aleatorias de colores
+                para tus proyectos creativos.
+            </p>
+        </section>
+
+        <!-- Controles del generador -->
+        <section class="controls" aria-labelledby="controlsTitle">
+
+            <h2 id="controlsTitle">Personaliza tu paleta</h2>
+
+            <div class="control-group">
+                <label for="paletteSize">
+                    Cantidad de colores
+                </label>
+
+                <select id="paletteSize" name="paletteSize">
+                    <option value="6">6 colores</option>
+                    <option value="8">8 colores</option>
+                    <option value="9">9 colores</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="colorFormat">
+                    Formato de color
+                </label>
+
+                <select id="colorFormat" name="colorFormat">
+                    <option value="hex">HEX</option>
+                    <option value="hsl">HSL</option>
+                </select>
+            </div>
+
+            <button id="generateBtn" type="button">
+                Generar paleta
+            </button>
+
+        </section>
+
+        <!-- Paleta generada dinámicamente -->
+        <section class="palette-section"
+                 aria-labelledby="paletteTitle">
+
+            <h2 id="paletteTitle">Tu paleta de colores</h2>
+
+            <div
+                id="paletteContainer"
+                class="palette-grid"
+                aria-label="Colores de la paleta"
+            ></div>
+
+        </section>
+
+        <!-- Mensaje para informar acciones al usuario -->
+        <p
+            id="feedback"
+            class="feedback"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="site-footer">
+        <p>
+            Proyecto Integrador M1 · Soy Henry
+        </p>
+        <p>
+            Desarrollado por Oscar Garnica
+        </p>
+    </footer>
+
+</body>
+</html>
