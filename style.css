@@ -346,3 +346,61 @@ select:focus-visible {
         transition: none;
     }
 }
+
+
+
+/* ==========================================
+   P5.2 - BLOQUEO INDIVIDUAL DE COLORES
+   ========================================== */
+
+.color-lock {
+    display: block;
+
+    width: calc(100% - 20px);
+    margin: 0 10px 12px;
+    padding: 11px 8px;
+
+    background: #0d162a;
+    color: #f8fafc;
+
+    border: 1px solid #54627b;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Apariencia cuando está bloqueado */
+.color-lock[aria-pressed="true"] {
+    background: #164e63;
+    border-color: var(--acento);
+    color: #ffffff;
+}
+
+.color-lock:hover {
+    background: #253957;
+}
+
+/* Mantener visible el estado bloqueado en hover */
+.color-lock[aria-pressed="true"]:hover {
+    background: #155e75;
+}
+
+/* Navegación accesible con teclado */
+.color-lock:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+}
+
+/* Respetar preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .color-lock {
+        transition: none;
+    }
+}
