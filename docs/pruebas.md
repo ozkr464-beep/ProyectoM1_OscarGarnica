@@ -470,7 +470,29 @@ Las pruebas fueron realizadas en el entorno de desarrollo local. Su aprobación 
 - [ ] Comprobar los enlaces de entrega.
 
 ---
+## P7 — Validación en GitHub Pages
 
+**Fecha:** 13/12/2026
+**Resultado:** 7/7 PASS reportado por el desarrollador.
+
+### Pruebas realizadas
+
+- [x] Generación de 6, 8 y 9 colores.
+- [x] Alternancia HEX/HSL.
+- [x] Copia de códigos HEX.
+- [x] Bloqueo y regeneración de colores.
+- [x] Recuperación de colores y bloqueos.
+- [x] Animaciones hover.
+- [x] Ausencia de nuevos errores en Console.
+
+### Evidencia
+
+Captura del checklist:
+https://drive.google.com/file/d/13Kwk9VqJ2S63r2PAJUN4OvrjL1nN8jaE/view
+
+### Pendientes
+
+Auditorías instrumentales de accesibilidad y contraste.
 # 13. Conclusión
 
 Durante el desarrollo de Colorfly Studio se implementaron y probaron las funcionalidades obligatorias del Proyecto Integrador M1 y las principales mejoras adicionales contempladas en la rúbrica.

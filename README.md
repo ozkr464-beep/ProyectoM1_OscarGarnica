@@ -16,11 +16,14 @@ El objetivo académico es demostrar conocimientos fundamentales de desarrollo fr
 
 ## 🌐 Demo y repositorio
 
-**Demo en GitHub Pages:** pendiente de publicación.
+**Demo pública:** https://ozkr464-beep.github.io/ProyectoM1_OscarGarnica/
 
-**Repositorio GitHub:** pendiente de publicación.
+**Repositorio:** https://github.com/ozkr464-beep/ProyectoM1_OscarGarnica
 
-Los enlaces se incorporarán después de verificar el deployment.
+**Evidencias:** https://drive.google.com/drive/folders/1IR0ukb9CSj-D9GqMnIXaiRVxiay3NAVx
+
+**Estado:** GitHub Pages publicado el 13/12/2026.
+Regresión funcional en producción: 7/7 PASS reportado.
 
 ## ✨ Funcionalidades principales
 
