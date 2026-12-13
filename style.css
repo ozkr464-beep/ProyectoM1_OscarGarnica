@@ -312,3 +312,37 @@ select:focus-visible {
     }
 
 }
+
+
+
+/* ==========================================
+   P5.1 - COPIAR COLORES HEX
+   ========================================== */
+
+.color-action {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+
+    transition: filter 0.2s ease;
+}
+
+.color-action:hover {
+    filter: brightness(1.1);
+}
+
+/* Foco visible dentro de la tarjeta */
+.color-action:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: -5px;
+}
+
+/* Evitar animaciones si el usuario lo solicita */
+@media (prefers-reduced-motion: reduce) {
+    .color-action {
+        transition: none;
+    }
+}

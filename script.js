@@ -2,10 +2,10 @@
 /*
  * COLORFLY STUDIO
  * Proyecto Integrador M1 - Soy Henry
- * P3: Generación y renderizado de paletas
+ * P5.1: Copiar colores HEX al portapapeles
  */
 
-// 1. SELECCIONAR ELEMENTOS DEL DOM
+// 1. ELEMENTOS DEL DOM
 
 const selectorCantidad = document.getElementById("paletteSize");
 const selectorFormato = document.getElementById("colorFormat");
@@ -13,10 +13,9 @@ const botonGenerar = document.getElementById("generateBtn");
 const contenedorPaleta = document.getElementById("paletteContainer");
 const feedback = document.getElementById("feedback");
 
-// Guardaremos aquí la paleta actual
 let paletaActual = [];
 
-// 2. GENERAR NÚMEROS ALEATORIOS
+// 2. NÚMEROS ALEATORIOS
 
 function numeroAleatorio(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -64,7 +63,7 @@ function hslAHex(h, s, l) {
     ).toUpperCase();
 }
 
-// 4. GENERAR UN COLOR CON AMBOS FORMATOS
+// 4. GENERAR COLOR HSL Y HEX
 
 function generarColor() {
     const h = numeroAleatorio(0, 359);
@@ -77,7 +76,7 @@ function generarColor() {
     };
 }
 
-// 5. GENERAR UN ARRAY DE COLORES
+// 5. CREAR ARRAY DE COLORES
 
 function generarPaleta(cantidad) {
     const colores = [];
@@ -89,7 +88,31 @@ function generarPaleta(cantidad) {
     return colores;
 }
 
-// 6. MOSTRAR LAS TARJETAS EN EL DOM
+// 6. COPIAR HEX AL PORTAPAPELES
+
+async function copiarColor(hex) {
+    try {
+        // Disponible en localhost y sitios HTTPS compatibles.
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            throw new Error("Portapapeles no disponible");
+        }
+
+        await navigator.clipboard.writeText(hex);
+
+        // Confirmación visual y accesible
+        feedback.textContent = `¡Color ${hex} copiado!`;
+
+        console.log("Color copiado:", hex);
+
+    } catch (error) {
+        feedback.textContent =
+            `No fue posible copiar ${hex}.`;
+
+        console.error("Error al copiar:", error);
+    }
+}
+
+// 7. RENDERIZAR LAS TARJETAS
 
 function mostrarPaleta() {
     const formato = selectorFormato.value;
@@ -97,69 +120,83 @@ function mostrarPaleta() {
     // Eliminar tarjetas anteriores
     contenedorPaleta.replaceChildren();
 
-    // Crear una tarjeta por cada color
     paletaActual.forEach(function(color) {
 
+        // Tarjeta de color
         const tarjeta = document.createElement("article");
         tarjeta.classList.add("color-card");
 
-        const muestra = document.createElement("div");
-        muestra.classList.add("color-swatch");
-        muestra.setAttribute("aria-hidden", "true");
+        // Botón que muestra el color y permite copiarlo
+        const muestra = document.createElement("button");
 
-        // El color es el único estilo dinámico
+        muestra.type = "button";
+        muestra.classList.add("color-swatch", "color-action");
+
+        // Aplicar el color generado
         muestra.style.backgroundColor = color.hex;
 
+        // Etiqueta accesible para lectores de pantalla
+        muestra.setAttribute(
+            "aria-label",
+            `Copiar color HEX ${color.hex}`
+        );
+
+        // Información al pasar el mouse
+        muestra.title = `Copiar ${color.hex}`;
+
+        // Evento para copiar el color
+        muestra.addEventListener("click", function() {
+            copiarColor(color.hex);
+        });
+
+        // Código visible HEX o HSL
         const codigo = document.createElement("p");
         codigo.classList.add("color-code");
 
         codigo.textContent = color[formato];
 
+        // Construir la tarjeta
         tarjeta.appendChild(muestra);
         tarjeta.appendChild(codigo);
 
+        // Agregar la tarjeta al DOM
         contenedorPaleta.appendChild(tarjeta);
     });
 }
 
-// 7. CREAR UNA NUEVA PALETA
+// 8. GENERAR NUEVA PALETA
 
 function generarNuevaPaleta() {
     const cantidad = Number(selectorCantidad.value);
 
-    // Guardar los nuevos colores
     paletaActual = generarPaleta(cantidad);
 
-    // Actualizar el HTML
     mostrarPaleta();
 
-    // Microfeedback visible y accesible
     feedback.textContent =
         `¡Paleta de ${cantidad} colores generada!`;
 
     console.log("Paleta actual:", paletaActual);
 }
 
-// 8. EVENTOS DEL USUARIO
+// 9. EVENTOS
 
-// Botón principal
 botonGenerar.addEventListener(
     "click",
     generarNuevaPaleta
 );
 
-// Al cambiar el tamaño, generar una nueva paleta
 selectorCantidad.addEventListener(
     "change",
     generarNuevaPaleta
 );
 
-// Al cambiar el formato, conservar los colores
+// Cambiar el formato sin generar colores nuevos
 selectorFormato.addEventListener(
     "change",
     mostrarPaleta
 );
 
-// 9. CREAR LA PRIMERA PALETA AL ABRIR LA PÁGINA
+// 10. PALETA INICIAL
 
 generarNuevaPaleta();
