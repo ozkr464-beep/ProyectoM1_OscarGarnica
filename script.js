@@ -2,7 +2,7 @@
 /*
  * COLORFLY STUDIO
  * Proyecto Integrador M1 - Soy Henry
- * P5.2: Bloqueo individual de colores
+ * P5.3: Persistencia de paletas con localStorage
  */
 
 // 1. ELEMENTOS DEL DOM
@@ -13,9 +13,13 @@ const botonGenerar = document.getElementById("generateBtn");
 const contenedorPaleta = document.getElementById("paletteContainer");
 const feedback = document.getElementById("feedback");
 
+// Clave utilizada para guardar nuestros datos
+const CLAVE_STORAGE = "colorfly-paleta-v1";
+
+// Estado actual de la aplicación
 let paletaActual = [];
 
-// 2. GENERAR NÚMEROS ALEATORIOS
+// 2. NÚMEROS ALEATORIOS
 
 function numeroAleatorio(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -83,27 +87,135 @@ function generarPaleta(cantidad) {
     const colores = [];
 
     for (let i = 0; i < cantidad; i++) {
-
-        // Consultar el color anterior en esta posición
         const colorAnterior = paletaActual[i];
 
         if (colorAnterior && colorAnterior.bloqueado) {
-
-            // Conservar el color bloqueado
             colores.push(colorAnterior);
-
         } else {
-
-            // Generar un color nuevo
             colores.push(generarColor());
-
         }
     }
 
     return colores;
 }
 
-// 6. COPIAR CÓDIGOS HEX
+// 6. GUARDAR EL ESTADO EN LOCALSTORAGE
+
+function guardarEstado() {
+    const estado = {
+        cantidad: Number(selectorCantidad.value),
+        formato: selectorFormato.value,
+        colores: paletaActual
+    };
+
+    try {
+        // Convertimos el objeto a texto JSON
+        const textoJSON = JSON.stringify(estado);
+
+        // Guardamos la información en el navegador
+        localStorage.setItem(CLAVE_STORAGE, textoJSON);
+
+        console.log("Estado guardado:", estado);
+
+    } catch (error) {
+        // La aplicación puede seguir funcionando
+        // aunque el almacenamiento esté deshabilitado.
+        console.warn("No se pudo guardar la paleta:", error);
+    }
+}
+
+// 7. VALIDAR LOS DATOS GUARDADOS
+
+function estadoEsValido(estado) {
+    if (!estado || typeof estado !== "object") {
+        return false;
+    }
+
+    const cantidadesValidas = [6, 8, 9];
+    const formatosValidos = ["hex", "hsl"];
+
+    if (!cantidadesValidas.includes(estado.cantidad)) {
+        return false;
+    }
+
+    if (!formatosValidos.includes(estado.formato)) {
+        return false;
+    }
+
+    if (!Array.isArray(estado.colores)) {
+        return false;
+    }
+
+    if (estado.colores.length !== estado.cantidad) {
+        return false;
+    }
+
+    // Comprobar la estructura de cada color
+    return estado.colores.every(function(color) {
+        if (!color || typeof color !== "object") {
+            return false;
+        }
+
+        const hexValido =
+            typeof color.hex === "string" &&
+            /^#[0-9A-F]{6}$/i.test(color.hex);
+
+        const hslValido =
+            typeof color.hsl === "string" &&
+            /^hsl\(\d{1,3}, \d{1,3}%, \d{1,3}%\)$/.test(
+                color.hsl
+            );
+
+        const bloqueoValido =
+            typeof color.bloqueado === "boolean";
+
+        return hexValido && hslValido && bloqueoValido;
+    });
+}
+
+// 8. RECUPERAR EL ESTADO GUARDADO
+
+function recuperarEstado() {
+    try {
+        const textoGuardado = localStorage.getItem(CLAVE_STORAGE);
+
+        // No hay una paleta guardada todavía
+        if (textoGuardado === null) {
+            return false;
+        }
+
+        // Convertir el texto JSON nuevamente a objeto
+        const estado = JSON.parse(textoGuardado);
+
+        if (!estadoEsValido(estado)) {
+            console.warn("Los datos guardados no son válidos.");
+            return false;
+        }
+
+        // Recuperar los controles
+        selectorCantidad.value = String(estado.cantidad);
+        selectorFormato.value = estado.formato;
+
+        // Recuperar los colores y sus bloqueos
+        paletaActual = estado.colores;
+
+        // Mostrar la paleta recuperada
+        mostrarPaleta();
+
+        feedback.textContent =
+            "¡Se recuperó tu última paleta guardada!";
+
+        console.log("Estado recuperado:", estado);
+
+        return true;
+
+    } catch (error) {
+        console.warn("No se pudo recuperar la paleta:", error);
+        return false;
+    }
+}
+
+// 9. COPIAR COLOR HEX
 
 async function copiarColor(hex) {
     try {
@@ -125,7 +237,7 @@ async function copiarColor(hex) {
     }
 }
 
-// 7. CAMBIAR ESTADO DEL BLOQUEO
+// 10. BLOQUEAR Y DESBLOQUEAR COLORES
 
 function alternarBloqueo(indice) {
     const color = paletaActual[indice];
@@ -134,37 +246,38 @@ function alternarBloqueo(indice) {
         return;
     }
 
-    // Cambiar de bloqueado a desbloqueado o viceversa
     color.bloqueado = !color.bloqueado;
 
-    // Reconstruir tarjetas y recuperar el foco
+    // Reconstruir las tarjetas y recuperar el foco
     mostrarPaleta(indice);
 
-    // Informar al usuario
+    // NUEVO: guardar el cambio de bloqueo
+    guardarEstado();
+
     feedback.textContent = color.bloqueado
         ? `Color ${color.hex} bloqueado.`
         : `Color ${color.hex} desbloqueado.`;
 }
 
-// 8. MOSTRAR PALETA
+// 11. MOSTRAR LAS TARJETAS
 
 function mostrarPaleta(indiceEnfocado = null) {
     const formato = selectorFormato.value;
 
-    // Fragmento para construir antes de insertar al DOM
     const fragmento = document.createDocumentFragment();
 
     paletaActual.forEach(function(color, indice) {
-
-        // Tarjeta principal
         const tarjeta = document.createElement("article");
         tarjeta.classList.add("color-card");
 
-        // Botón para copiar HEX
+        // Botón para copiar el color
         const muestra = document.createElement("button");
-
         muestra.type = "button";
-        muestra.classList.add("color-swatch", "color-action");
+
+        muestra.classList.add(
+            "color-swatch",
+            "color-action"
+        );
 
         muestra.style.backgroundColor = color.hex;
 
@@ -179,19 +292,18 @@ function mostrarPaleta(indiceEnfocado = null) {
             copiarColor(color.hex);
         });
 
-        // Código visible según formato seleccionado
+        // Código del color en formato HEX o HSL
         const codigo = document.createElement("p");
 
         codigo.classList.add("color-code");
         codigo.textContent = color[formato];
 
-        // Botón para bloquear o desbloquear
+        // Botón de bloqueo
         const botonBloqueo = document.createElement("button");
-
         botonBloqueo.type = "button";
+
         botonBloqueo.classList.add("color-lock");
 
-        // Estado accesible del botón
         botonBloqueo.setAttribute(
             "aria-pressed",
             String(color.bloqueado)
@@ -212,7 +324,7 @@ function mostrarPaleta(indiceEnfocado = null) {
             alternarBloqueo(indice);
         });
 
-        // Agregar los elementos a su tarjeta
+        // Construcción de la tarjeta
         tarjeta.appendChild(muestra);
         tarjeta.appendChild(codigo);
         tarjeta.appendChild(botonBloqueo);
@@ -220,10 +332,9 @@ function mostrarPaleta(indiceEnfocado = null) {
         fragmento.appendChild(tarjeta);
     });
 
-    // Sustituir todas las tarjetas al mismo tiempo
     contenedorPaleta.replaceChildren(fragmento);
 
-    // Recuperar el foco después de cambiar un bloqueo
+    // Recuperar el foco después de bloquear un color
     if (indiceEnfocado !== null) {
         const botones = contenedorPaleta.querySelectorAll(
             ".color-lock"
@@ -233,15 +344,17 @@ function mostrarPaleta(indiceEnfocado = null) {
     }
 }
 
-// 9. GENERAR NUEVA PALETA
+// 12. GENERAR NUEVA PALETA
 
 function generarNuevaPaleta() {
     const cantidad = Number(selectorCantidad.value);
 
-    // Conservar posiciones bloqueadas y renovar las demás
     paletaActual = generarPaleta(cantidad);
 
     mostrarPaleta();
+
+    // NUEVO: guardar la nueva paleta
+    guardarEstado();
 
     const bloqueados = paletaActual.filter(
         color => color.bloqueado
@@ -254,7 +367,7 @@ function generarNuevaPaleta() {
     console.log("Paleta actual:", paletaActual);
 }
 
-// 10. EVENTOS
+// 13. EVENTOS
 
 botonGenerar.addEventListener(
     "click",
@@ -268,10 +381,20 @@ selectorCantidad.addEventListener(
 
 selectorFormato.addEventListener(
     "change",
-    () => mostrarPaleta()
+    function() {
+        // Cambiar solamente la representación
+        mostrarPaleta();
+
+        // NUEVO: recordar el formato seleccionado
+        guardarEstado();
+    }
 );
 
-// 11. PALETA INICIAL
+// 14. INICIALIZAR COLORFLY STUDIO
 
-generarNuevaPaleta();
+// Primero intentamos recuperar una paleta existente.
+// Solo generamos una nueva cuando no hay una válida.
 
+if (!recuperarEstado()) {
+    generarNuevaPaleta();
+}
